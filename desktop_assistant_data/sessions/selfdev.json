@@ -1,0 +1,162 @@
+{
+  "prompt_checked": {
+    "代码相关回答/简化分块呈现": true,
+    "代码相关回答/严格执行": true,
+    "代码相关回答/代码呈现方式": true,
+    "代码相关回答/极简实现": true,
+    "代码相关回答/标注修改": true,
+    "代码相关回答/代码注释": true,
+    "理解归纳/总体回答要求/严格执行": false,
+    "理解归纳/总体回答要求/直接回答": false,
+    "理解归纳/基于理解回答问题/基于理解回答": false,
+    "理解归纳/基于理解回答问题/仅从文章获取信息": false,
+    "理解归纳/更新理解/markdown返回": false,
+    "理解归纳/更新理解/按点整理": false,
+    "理解归纳/更新理解/意见修改": false,
+    "理解归纳/更新理解/简化分块呈现": false,
+    "辅助设计/设计方案呈现": false,
+    "辅助设计/概念设计": false,
+    "辅助设计/意见与建议": false,
+    "会议报告整理/CNU-UOL会议报告": false,
+    "通俗回答": false,
+    "理解归纳/严格执行": false,
+    "理解归纳/直接回答": false,
+    "理解归纳/按点整理": false,
+    "理解归纳/意见修改": false,
+    "I03D": true,
+    "理解归纳/生成理解/严格执行": false,
+    "理解归纳/生成理解/按点整理": false,
+    "理解归纳/生成理解/要点返回": false,
+    "理解归纳/生成理解/修正与润色": false,
+    "理解归纳/生成理解/公式要求": false,
+    "理解归纳/生成理解/理解完善": false,
+    "理解归纳/基于理解回答问题/简洁回答": false,
+    "理解归纳/文章理解/严格执行": false,
+    "理解归纳/文章理解/基于文章分析": false,
+    "理解归纳/文章理解/反馈方式": false,
+    "理解归纳/文章理解/公式要求": false,
+    "数学工作/结论组合": false,
+    "数学工作/方法组合": false,
+    "数学工作/猜想推进": false,
+    "数学工作/跨界搜索": false,
+    "数学工作/结论呈现": false,
+    "md公式符号": false,
+    "转latex": false,
+    "英文呈现": false,
+    "数学工作/平凡比较": false,
+    "数学工作/结合已知": false,
+    "文档问答/严格执行": false,
+    "文档问答/代码回答": false,
+    "数学工作/结论精炼": false,
+    "辅助设计/md公式": false
+  },
+  "prompt_lib_enabled": true,
+  "notes": {
+    "note_24": {
+      "title": "监听",
+      "content": "然后像这种启用的按钮，也请变成session的一部分来保存，而且一般它是默认启动。"
+    },
+    "note_25": {
+      "title": "项目结构",
+      "content": "- 本地数据目录结构：\ndesktop_assistant_data/\n├── sessions/\n│   └── .session_cache.json\n├── prompt_library.json\n└── notes.json\n- 代码文件结构：\nwa_app.py\nwa_anchor.py\nwa_code_importer.py\nwa_code_parser/\n│   ├── __init__.py\n│   ├── wa_py_parser.py\n│   └── wa_md_parser.py\nwa_config.py\nwa_notes.py\nwa_prompt_lib.py\nwa_session.py\nwa_tree_mixin.py\nwa_utils.py\n"
+    }
+  },
+  "note_tree": {
+    "note_24": "note_24",
+    "note_25": "note_25"
+  },
+  "snippets": {},
+  "file_entries": {
+    "file_12": {
+      "path": "D:/project/pythonProject/LocalHost/wa_app.py",
+      "start": "",
+      "end": "",
+      "checked": false
+    },
+    "file_3": {
+      "path": "D:/project/pythonProject/LocalHost/wa_code_importer.py",
+      "start": "",
+      "end": "",
+      "checked": false
+    },
+    "file_1": {
+      "path": "D:/project/pythonProject/LocalHost/wa_code_parser/__init__.py",
+      "start": "",
+      "end": "",
+      "checked": false
+    },
+    "file_11": {
+      "path": "D:/project/pythonProject/LocalHost/wa_code_parser/wa_md_parser.py",
+      "start": "",
+      "end": "",
+      "checked": false
+    },
+    "file_2": {
+      "path": "D:/project/pythonProject/LocalHost/wa_code_parser/wa_py_parser.py",
+      "start": "",
+      "end": "",
+      "checked": false
+    },
+    "file_4": {
+      "path": "D:/project/pythonProject/LocalHost/wa_config.py",
+      "start": "",
+      "end": "",
+      "checked": false
+    },
+    "file_5": {
+      "path": "D:/project/pythonProject/LocalHost/wa_notes.py",
+      "start": "",
+      "end": "",
+      "checked": true
+    },
+    "file_6": {
+      "path": "D:/project/pythonProject/LocalHost/wa_prompt_lib.py",
+      "start": "",
+      "end": "",
+      "checked": false
+    },
+    "file_7": {
+      "path": "D:/project/pythonProject/LocalHost/wa_session.py",
+      "start": "",
+      "end": "",
+      "checked": false
+    },
+    "file_8": {
+      "path": "D:/project/pythonProject/LocalHost/wa_tree_mixin.py",
+      "start": "",
+      "end": "",
+      "checked": false
+    },
+    "file_9": {
+      "path": "D:/project/pythonProject/LocalHost/wa_utils.py",
+      "start": "",
+      "end": "",
+      "checked": false
+    },
+    "file_13": {
+      "path": "D:/project/pythonProject/LocalHost/wa_anchor.py",
+      "start": "",
+      "end": "",
+      "checked": false
+    },
+    "file_14": {
+      "path": "D:/project/pythonProject/LocalHost/wa_workflow.py",
+      "start": "",
+      "end": "",
+      "checked": true
+    }
+  },
+  "root_dir": "D:/project/pythonProject/LocalHost",
+  "editor_text": "{{note_24}}\n",
+  "ws_states": {
+    "监听": "wss://localhost:8081"
+  },
+  "editor_enabled": true,
+  "chip_disabled": [],
+  "paste_enter": true,
+  "anchor": {
+    "visible": true,
+    "x": -981,
+    "y": 881
+  }
+}

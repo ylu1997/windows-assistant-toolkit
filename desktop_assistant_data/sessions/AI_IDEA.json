@@ -1,0 +1,108 @@
+{
+  "prompt_checked": {
+    "代码相关回答/简化分块呈现": false,
+    "代码相关回答/严格执行": false,
+    "代码相关回答/代码呈现方式": false,
+    "代码相关回答/极简实现": false,
+    "代码相关回答/标注修改": false,
+    "代码相关回答/代码注释": false,
+    "理解归纳/总体回答要求/严格执行": false,
+    "理解归纳/总体回答要求/直接回答": false,
+    "理解归纳/基于理解回答问题/基于理解回答": false,
+    "理解归纳/基于理解回答问题/仅从文章获取信息": false,
+    "理解归纳/更新理解/markdown返回": false,
+    "理解归纳/更新理解/按点整理": false,
+    "理解归纳/更新理解/意见修改": false,
+    "理解归纳/更新理解/简化分块呈现": false,
+    "辅助设计/设计方案呈现": true,
+    "辅助设计/概念设计": true,
+    "辅助设计/意见与建议": true,
+    "会议报告整理/CNU-UOL会议报告": false,
+    "通俗回答": false,
+    "理解归纳/严格执行": false,
+    "理解归纳/直接回答": false,
+    "理解归纳/按点整理": false,
+    "理解归纳/意见修改": false,
+    "I03D": false,
+    "理解归纳/更新理解/润色处理": false,
+    "md公式符号": false,
+    "转latex": false,
+    "英文呈现": false,
+    "理解归纳/生成理解/严格执行": false,
+    "理解归纳/生成理解/按点整理": false,
+    "理解归纳/生成理解/要点返回": false,
+    "理解归纳/生成理解/修正与润色": false,
+    "理解归纳/生成理解/公式要求": false,
+    "理解归纳/基于理解回答问题/简洁回答": false,
+    "理解归纳/文章理解/严格执行": false,
+    "理解归纳/文章理解/基于文章分析": false,
+    "理解归纳/文章理解/反馈方式": false,
+    "理解归纳/文章理解/公式要求": false,
+    "辅助设计/简练回答": false,
+    "理解归纳/生成理解/理解完善": false,
+    "数学工作/结论组合": false,
+    "数学工作/方法组合": false,
+    "数学工作/猜想推进": false,
+    "数学工作/跨界搜索": false,
+    "数学工作/结论呈现": false,
+    "数学工作/平凡比较": false,
+    "数学工作/结合已知": false,
+    "文档问答/严格执行": false,
+    "文档问答/代码回答": false,
+    "数学工作/结论精炼": false,
+    "辅助设计/md公式": true
+  },
+  "notes": {
+    "note_1": {
+      "title": "监听",
+      "content": "像神经算子这个问题中，它输入的都是张量，那么每一个张量所代表的尺度是由什么决定的定的"
+    },
+    "note_2": {
+      "title": "Terminology",
+      "content": "coarse-to-fine\nmulti-scale"
+    },
+    "note_3": {
+      "title": "问题关注",
+      "content": "- 做的什么类型的任务\n- 指标都有什么\n- 基于怎样的工作"
+    }
+  },
+  "note_tree": {
+    "note_1": "note_1",
+    "note_2": "note_2",
+    "note_3": "note_3"
+  },
+  "snippets": {},
+  "file_entries": {
+    "file_1": {
+      "path": "D:/document/Notes/Work_Record/AI_IDEA/MSAOL.md",
+      "start": "",
+      "end": "",
+      "checked": false
+    },
+    "file_2": {
+      "path": "D:/document/Notes/Work_Record/AI_IDEA/DOPA.md",
+      "start": "",
+      "end": "",
+      "checked": false
+    },
+    "file_3": {
+      "path": "D:/document/Notes/Work_Record/AI_IDEA/PINN高阶优化器.md",
+      "start": "",
+      "end": "",
+      "checked": false
+    }
+  },
+  "root_dir": "D:/document/Notes/Work_Record/AI_IDEA",
+  "editor_text": "{{note_1}}",
+  "ws_states": {
+    "监听": "wss://localhost:8081"
+  },
+  "editor_enabled": true,
+  "chip_disabled": [],
+  "paste_enter": true,
+  "anchor": {
+    "visible": true,
+    "x": -570,
+    "y": 858
+  }
+}

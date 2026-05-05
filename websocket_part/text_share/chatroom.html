@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>聊天室</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+font-family: Arial, sans-serif;
+background: #f0f2f5;
+height: 100vh;
+display: flex;
+padding: 10px;
+}
+
+.container {
+max-width: 1200px;
+margin: 0 auto;
+background: white;
+border-radius: 10px;
+box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+display: flex;
+flex-direction: column;
+height: 100%;
+}
+
+.header {
+background: #4CAF50;
+color: white;
+padding: 15px;
+text-align: center;
+border-radius: 10px 10px 0 0;
+}
+
+.main-content {
+display: flex;
+flex: 1;
+min-height: 0;
+}
+
+.chat-section {
+flex: 1;
+display: flex;
+flex-direction: column;
+border-right: 1px solid #ddd;
+}
+
+.status-bar {
+background: #f8f9fa;
+padding: 10px 15px;
+border-bottom: 1px solid #ddd;
+display: flex;
+justify-content: space-between;
+align-items: center;
+font-size: 12px;
+}
+
+.status.connected { color: #4CAF50; }
+.status.disconnected { color: #f44336; }
+
+.messages {
+flex: 1;
+padding: 15px;
+overflow-y: auto;
+background: #fafafa;
+}
+
+.message-wrapper {
+margin-bottom: 10px;
+display: flex;
+align-items: flex-start;
+gap: 8px;
+}
+
+.message-wrapper.own {
+flex-direction: row-reverse;
+}
+
+.message {
+padding: 8px 12px;
+border-radius: 8px;
+max-width: 70%;
+word-wrap: break-word;
+white-space: pre-wrap;
+}
+
+.message.own {
+background: #4CAF50;
+color: white;
+}
+
+.message.other {
+background: white;
+border: 1px solid #ddd;
+}
+
+.message.system {
+background: #e3f2fd;
+color: #1976d2;
+text-align: center;
+margin: 0 auto;
+font-style: italic;
+}
+
+.message-header {
+font-size: 11px;
+opacity: 0.8;
+margin-bottom: 4px;
+}
+
+.copy-btn {
+background: #f8f9fa;
+border: 1px solid #ddd;
+border-radius: 4px;
+padding: 4px 6px;
+cursor: pointer;
+font-size: 12px;
+color: #666;
+transition: all 0.2s;
+opacity: 0.7;
+min-width: 32px;
+min-height: 32px;
+display: flex;
+align-items: center;
+justify-content: center;
+-webkit-tap-highlight-color: transparent;
+user-select: none;
+}
+
+.copy-btn:hover, .copy-btn:active {
+background: #e9ecef;
+opacity: 1;
+}
+
+.copy-btn.copied {
+background: #d4edda;
+color: #155724;
+}
+
+.empty {
+text-align: center;
+color: #999;
+padding: 50px 20px;
+}
+
+.input-section {
+padding: 15px;
+border-top: 1px solid #ddd;
+background: white;
+}
+
+.input-row {
+display: flex;
+gap: 10px;
+margin-bottom: 10px;
+}
+
+.user-info {
+background: #f8f9fa;
+padding: 8px 12px;
+border-radius: 4px;
+border: 1px solid #ddd;
+font-size: 12px;
+color: #666;
+min-width: 120px;
+}
+
+.message-input {
+flex: 1;
+padding: 8px;
+border: 1px solid #ddd;
+border-radius: 4px;
+font-size: 14px;
+resize: none;
+height: 36px;
+}
+
+.controls {
+display: flex;
+gap: 10px;
+flex-wrap: wrap;
+}
+
+button {
+padding: 8px 16px;
+border: none;
+border-radius: 4px;
+cursor: pointer;
+font-size: 14px;
+min-height: 40px;
+-webkit-tap-highlight-color: transparent;
+transition: all 0.2s;
+}
+
+.send-btn {
+background: #4CAF50;
+color: white;
+}
+
+.send-btn:disabled {
+background: #ccc;
+cursor: not-allowed;
+}
+
+.clear-btn {
+background: #f44336;
+color: white;
+}
+
+.info-panel {
+width: 300px;
+background: #f8f9fa;
+padding: 15px;
+}
+
+.info-title {
+font-weight: bold;
+margin-bottom: 10px;
+color: #333;
+font-size: 14px;
+}
+
+.qr-container {
+text-align: center;
+margin-bottom: 15px;
+}
+
+.qr-code {
+display: inline-block;
+padding: 10px;
+background: white;
+border-radius: 8px;
+box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.qr-code img {
+width: 120px;
+height: 120px;
+display: block;
+}
+
+.connection-info {
+background: white;
+padding: 10px;
+border-radius: 6px;
+border: 1px solid #ddd;
+font-family: monospace;
+font-size: 11px;
+color: #666;
+word-break: break-all;
+}
+
+.notification {
+position: fixed;
+top: 20px;
+right: 20px;
+padding: 10px 15px;
+border-radius: 4px;
+color: white;
+font-size: 14px;
+z-index: 1000;
+transform: translateX(300px);
+transition: transform 0.3s;
+}
+
+.notification.show { transform: translateX(0); }
+.notification.success { background: #4CAF50; }
+.notification.error { background: #f44336; }
+.notification.info { background: #2196F3; }
+
+.copy-textarea {
+position: absolute;
+left: -9999px;
+opacity: 0;
+}
+
+@media (max-width: 768px) {
+.main-content {
+  flex-direction: column;
+}
+
+.chat-section {
+  border-right: none;
+  border-bottom: 1px solid #ddd;
+}
+
+.info-panel {
+  width: 100%;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.input-row {
+  flex-direction: column;
+}
+
+.controls {
+  justify-content: center;
+}
+
+.copy-btn {
+  min-width: 36px;
+  min-height: 36px;
+}
+
+.notification {
+  top: 10px;
+  right: 10px;
+  left: 10px;
+  transform: translateY(-100px);
+}
+
+.notification.show {
+  transform: translateY(0);
+}
+}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<h1>💬 聊天室</h1>
+</div>
+
+<div class="main-content">
+<div class="chat-section">
+  <div class="status-bar">
+    <div class="status" id="status">🔴 未连接</div>
+    <div>消息: <span id="messageCount">0</span></div>
+  </div>
+
+  <div class="messages" id="messages">
+    <div class="empty">欢迎来到聊天室！开始发送消息吧</div>
+  </div>
+
+  <div class="input-section">
+    <div class="input-row">
+      <div class="user-info" id="userInfo">用户ID</div>
+      <textarea id="messageText" class="message-input" placeholder="输入消息... (Ctrl+Enter发送)"></textarea>
+    </div>
+    <div class="controls">
+      <button id="sendBtn" class="send-btn" disabled>发送</button>
+      <button id="clearBtn" class="clear-btn">清空</button>
+    </div>
+  </div>
+</div>
+
+<div class="info-panel">
+  <div class="info-title">📱 扫码加入</div>
+  <div class="qr-container">
+    <div class="qr-code" id="qrCode">
+      <div style="width: 120px; height: 120px; display: flex; align-items: center; justify-content: center; color: #999;">
+        加载中...
+      </div>
+    </div>
+  </div>
+  <div class="connection-info" id="connectionUrl">正在获取连接地址...</div>
+</div>
+</div>
+</div>
+
+<div id="notification" class="notification"></div>
+<textarea class="copy-textarea" id="copyTextarea"></textarea>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script>
+class ChatRoom {
+constructor() {
+this.ws = null;
+this.isConnected = false;
+this.messages = [];
+this.userId = this.generateUserId();
+this.displayedMessages = new Set();
+this.init();
+}
+
+generateUserId() {
+const now = new Date();
+const timeStr = now.toLocaleTimeString('zh-CN', {
+  hour: '2-digit',
+  minute: '2-digit',
+  second: '2-digit'
+}).replace(/:/g, '');
+const random = Math.floor(Math.random() * 1000).toString().padStart(3, '0');
+return `用户${timeStr}${random}`;
+}
+
+init() {
+this.statusEl = document.getElementById('status');
+this.messagesEl = document.getElementById('messages');
+this.userInfoEl = document.getElementById('userInfo');
+this.messageTextEl = document.getElementById('messageText');
+this.sendBtnEl = document.getElementById('sendBtn');
+this.clearBtnEl = document.getElementById('clearBtn');
+this.messageCountEl = document.getElementById('messageCount');
+this.qrCodeEl = document.getElementById('qrCode');
+this.connectionUrlEl = document.getElementById('connectionUrl');
+this.notificationEl = document.getElementById('notification');
+this.copyTextareaEl = document.getElementById('copyTextarea');
+
+this.userInfoEl.textContent = this.userId;
+this.bindEvents();
+this.loadConnectionInfo();
+this.connect();
+}
+
+bindEvents() {
+this.sendBtnEl.onclick = () => this.sendMessage();
+this.clearBtnEl.onclick = () => this.clearInput();
+
+this.messageTextEl.onkeydown = (e) => {
+  if (e.ctrlKey && e.key === 'Enter') {
+    e.preventDefault();
+    this.sendMessage();
+  }
+};
+
+this.messageTextEl.oninput = () => {
+  this.messageTextEl.style.height = 'auto';
+  this.messageTextEl.style.height = Math.min(this.messageTextEl.scrollHeight, 100) + 'px';
+};
+}
+
+async loadConnectionInfo() {
+try {
+  const response = await fetch('/api/qrcode');
+  const data = await response.json();
+  const url = data.connection_info?.url || data.sender_url || window.location.href;
+
+  this.connectionUrlEl.textContent = url;
+
+  const qr = qrcode(0, 'L');
+  qr.addData(url);
+  qr.make();
+  this.qrCodeEl.innerHTML = qr.createImgTag(2, 0);
+
+  this.showNotification('连接信息已加载', 'success');
+} catch (error) {
+  this.connectionUrlEl.textContent = '加载失败';
+  this.qrCodeEl.innerHTML = '<div style="width: 120px; height: 120px; display: flex; align-items: center; justify-content: center; color: #f44336;">加载失败</div>';
+}
+}
+
+connect() {
+const protocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+const wsUrl = `${protocol}//${location.hostname}:8081`;
+
+this.ws = new WebSocket(wsUrl);
+
+this.ws.onopen = () => {
+  this.isConnected = true;
+  this.statusEl.textContent = '🟢 已连接';
+  this.statusEl.className = 'status connected';
+  this.sendBtnEl.disabled = false;
+  this.showNotification('连接成功', 'success');
+};
+
+this.ws.onclose = () => {
+  this.isConnected = false;
+  this.statusEl.textContent = '🔴 未连接';
+  this.statusEl.className = 'status disconnected';
+  this.sendBtnEl.disabled = true;
+  setTimeout(() => this.connect(), 3000);
+};
+
+this.ws.onmessage = (event) => {
+  try {
+    const data = JSON.parse(event.data);
+    this.handleIncomingMessage(data);
+  } catch (error) {
+    this.addMessage({
+      type: 'system',
+      content: `收到原始消息: ${event.data}`,
+      timestamp: new Date().toISOString()
+    });
+  }
+};
+}
+
+handleIncomingMessage(data) {
+if (data.type === 'system') {
+  this.addMessage(data);
+} else if (data.type === 'message' || data.type === 'chat') {
+  const messageKey = `${data.sender}_${data.timestamp}_${data.content}`;
+  if (data.sender === this.userId && this.displayedMessages.has(messageKey)) {
+    return;
+  }
+  this.addMessage(data);
+} else {
+  this.addMessage(data);
+}
+}
+
+sendMessage() {
+if (!this.isConnected) {
+  this.showNotification('未连接到服务器', 'error');
+  return;
+}
+
+const content = this.messageTextEl.value.trim();
+if (!content) {
+  this.showNotification('请输入消息内容', 'error');
+  return;
+}
+
+const message = {
+  type: 'message',
+  sender: this.userId,
+  content: content,
+  timestamp: new Date().toISOString(),
+  messageId: Date.now() + '_' + Math.random()
+};
+
+this.addMessage(message, true);
+
+try {
+  this.ws.send(JSON.stringify(message));
+} catch (error) {
+  console.error('发送消息失败:', error);
+}
+
+this.messageTextEl.value = '';
+this.messageTextEl.style.height = '36px';
+}
+
+clearInput() {
+this.messageTextEl.value = '';
+this.messageTextEl.style.height = '36px';
+this.messageTextEl.focus();
+}
+
+async copyToClipboard(text, button) {
+const originalText = button.textContent;
+
+try {
+  if (navigator.clipboard && window.isSecureContext) {
+    await navigator.clipboard.writeText(text);
+    this.showCopySuccess(button, originalText);
+    return;
+  }
+
+  this.copyTextareaEl.value = text;
+  this.copyTextareaEl.style.position = 'fixed';
+  this.copyTextareaEl.style.left = '0';
+  this.copyTextareaEl.style.top = '0';
+  this.copyTextareaEl.style.opacity = '1';
+  this.copyTextareaEl.focus();
+  this.copyTextareaEl.select();
+  this.copyTextareaEl.setSelectionRange(0, text.length);
+
+  const successful = document.execCommand('copy');
+
+  this.copyTextareaEl.style.position = 'absolute';
+  this.copyTextareaEl.style.left = '-9999px';
+  this.copyTextareaEl.style.opacity = '0';
+
+  if (successful) {
+    this.showCopySuccess(button, originalText);
+  } else {
+    throw new Error('复制命令失败');
+  }
+
+} catch (error) {
+  console.error('复制失败:', error);
+  try {
+    const messageContent = button.parentElement.querySelector('.message-content');
+    if (messageContent) {
+      const range = document.createRange();
+      range.selectNodeContents(messageContent);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      this.showNotification('文本已选中，请手动复制', 'error');
+      button.textContent = '已选中';
+      button.classList.add('copied');
+      setTimeout(() => {
+        button.textContent = originalText;
+        button.classList.remove('copied');
+        if (selection) selection.removeAllRanges();
+      }, 3000);
+    } else {
+      this.showNotification('复制失败，请长按消息手动复制', 'error');
+    }
+  } catch (fallbackError) {
+    this.showNotification('复制失败，请长按消息手动复制', 'error');
+  }
+}
+}
+
+showCopySuccess(button, originalText) {
+button.textContent = '✓';
+button.classList.add('copied');
+this.showNotification('已复制到剪贴板', 'success');
+setTimeout(() => {
+  button.textContent = originalText;
+  button.classList.remove('copied');
+}, 2000);
+}
+
+addMessage(data, isLocalSent = false) {
+const messageKey = `${data.sender}_${data.timestamp}_${data.content}`;
+
+if (isLocalSent) {
+  this.displayedMessages.add(messageKey);
+}
+
+if (!isLocalSent && this.displayedMessages.has(messageKey)) {
+  return;
+}
+
+this.displayedMessages.add(messageKey);
+this.messages.push(data);
+
+if (this.messagesEl.querySelector('.empty')) {
+  this.messagesEl.innerHTML = '';
+}
+
+const wrapper = document.createElement('div');
+wrapper.className = 'message-wrapper';
+
+const isOwn = data.sender === this.userId;
+const isSystem = data.type === 'system';
+
+if (isOwn) wrapper.classList.add('own');
+
+const messageEl = document.createElement('div');
+messageEl.className = 'message';
+
+if (isOwn) {
+  messageEl.classList.add('own');
+} else if (isSystem) {
+  messageEl.classList.add('system');
+} else {
+  messageEl.classList.add('other');
+}
+
+let messageContent = '';
+
+if (!isSystem && !isOwn) {
+  const timestamp = new Date(data.timestamp).toLocaleTimeString('zh-CN', {
+    hour: '2-digit',
+    minute: '2-digit'
+  });
+  messageContent += `<div class="message-header">${data.sender} ${timestamp}</div>`;
+}
+
+messageContent += `<div class="message-content">${this.escapeHtml(data.content)}</div>`;
+messageEl.innerHTML = messageContent;
+
+wrapper.appendChild(messageEl);
+
+if (!isSystem) {
+  const copyBtn = document.createElement('button');
+  copyBtn.className = 'copy-btn';
+  copyBtn.textContent = '📋';
+  copyBtn.title = '复制消息';
+  copyBtn.onclick = () => this.copyToClipboard(data.content, copyBtn);
+  wrapper.appendChild(copyBtn);
+}
+
+this.messagesEl.insertBefore(wrapper, this.messagesEl.firstChild);
+this.messageCountEl.textContent = this.messages.length;
+}
+
+escapeHtml(text) {
+const div = document.createElement('div');
+div.textContent = text;
+return div.innerHTML;
+}
+
+showNotification(message, type = 'info') {
+this.notificationEl.textContent = message;
+this.notificationEl.className = `notification ${type} show`;
+setTimeout(() => {
+  this.notificationEl.classList.remove('show');
+}, 3000);
+}
+}
+
+const chatRoom = new ChatRoom();
+</script>
+</body>
+</html>

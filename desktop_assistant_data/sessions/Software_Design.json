@@ -1,0 +1,204 @@
+{
+  "prompt_checked": {
+    "代码相关回答/简化分块呈现": true,
+    "代码相关回答/严格执行": true,
+    "代码相关回答/代码呈现方式": true,
+    "代码相关回答/极简实现": true,
+    "代码相关回答/标注修改": true,
+    "代码相关回答/代码注释": true,
+    "理解归纳/总体回答要求/严格执行": false,
+    "理解归纳/总体回答要求/直接回答": false,
+    "理解归纳/基于理解回答问题/基于理解回答": false,
+    "理解归纳/基于理解回答问题/仅从文章获取信息": false,
+    "理解归纳/更新理解/markdown返回": false,
+    "理解归纳/更新理解/按点整理": false,
+    "理解归纳/更新理解/意见修改": false,
+    "理解归纳/更新理解/简化分块呈现": false,
+    "辅助设计/设计方案呈现": false,
+    "辅助设计/概念设计": false,
+    "辅助设计/意见与建议": false,
+    "会议报告整理/CNU-UOL会议报告": false,
+    "通俗回答": false,
+    "理解归纳/严格执行": false,
+    "理解归纳/直接回答": false,
+    "理解归纳/按点整理": false,
+    "理解归纳/意见修改": false,
+    "I03D": false,
+    "理解归纳/更新理解/润色处理": false,
+    "md公式符号": false,
+    "转latex": false,
+    "英文呈现": false,
+    "理解归纳/生成理解/严格执行": false,
+    "理解归纳/生成理解/按点整理": false,
+    "理解归纳/生成理解/要点返回": false,
+    "理解归纳/生成理解/修正与润色": false,
+    "理解归纳/生成理解/公式要求": false,
+    "理解归纳/基于理解回答问题/简洁回答": false,
+    "理解归纳/文章理解/严格执行": false,
+    "理解归纳/文章理解/基于文章分析": false,
+    "理解归纳/文章理解/反馈方式": false,
+    "理解归纳/文章理解/公式要求": false,
+    "辅助设计/简练回答": false,
+    "数学工作/结论组合": false,
+    "数学工作/方法组合": false,
+    "数学工作/猜想推进": false,
+    "数学工作/结论呈现": false,
+    "数学工作/跨界搜索": false,
+    "理解归纳/生成理解/理解完善": false,
+    "数学工作/平凡比较": false,
+    "数学工作/结合已知": false,
+    "文档问答/严格执行": false,
+    "文档问答/代码回答": false,
+    "数学工作/结论精炼": false,
+    "辅助设计/md公式": false
+  },
+  "notes": {
+    "note_18": {
+      "title": "监听",
+      "content": "他在做编译的时候也要显示出更新信息。就是命令行那些内容异步的呈现出来。因为我发现在编辑的时候这个整个ui会死机"
+    },
+    "note_19": {
+      "title": "note_22",
+      "content": "- 静态部分（事先写好，不动）\n  - 页面整体布局\n    - 横向分栏导航结构\n    - 各栏的树状展示组件\n    - 统一视觉风格（字体、颜色、间距）\n  - 各栏的渲染逻辑\n    - 简历栏：读取个人信息并渲染\n    - 论文栏：读取论文列表并渲染（含链接、简介）\n    - 代码栏：读取项目列表并渲染（含仓库链接、简介）\n    - 博客栏：读取文章列表并渲染（含分类、链接）\n  - 数学公式渲染支持（KaTeX/MathJax集成）\n  - 博客文章页模板（Markdown渲染 + PDF跳转）\n\n- 动态部分（通过本地UI更新）\n  - 数据源文件（如JSON/YAML）\n    - 个人信息条目\n    - 论文条目（标题、链接、简介、类型）\n    - 代码项目条目（名称、仓库链接、简介）\n    - 博客文章条目（标题、分类、内容路径或正文）\n  - 博客文章内容文件（.md / .tex）\n\n- 本地管理UI\n  - 操作对象：数据源文件 + 文章内容文件\n  - 功能\n    - 各栏条目的增删改\n    - 博客文章的写入（Markdown输入框）\n    - 修改后同步写入数据源文件\n\n- 页面布局（横向分栏）\n  - 栏1：简历\n    - 基本信息\n    - 教育经历\n    - 工作/科研经历\n  - 栏2：论文\n    - 发表论文（树状，按年份或主题）\n    - 预印本/arxiv\n  - 栏3：代码项目\n    - 项目列表（树状，含简介与仓库链接）\n  - 栏4：博客\n    - 文献理解与笔记\n    - 个人思考与总结\n"
+    },
+    "note_20": {
+      "title": "个人网站项目介绍",
+      "content": "项目介绍，这是一个关于个人网站的一个项目。除了关于主页那几个文件以外根目录上还有几个文件夹就是:\n  website_data:用来存放数据的主要是通过js文件来读取这些数据并展示到页面上\n  website_file:用来存放一些网站上的文件\n  website_pages:各个页面html\n页面的布局由about papers code还有blog。\n我想要做的一个UI程序，用来辅助实现网页的后期运维。\n- 考虑到一些最核心的功能，就比如说网页的实例测试。这个是重要性最高。\n- 然后就是对于每一个页面的信息修改。我希望他们所有的信息都用统一的数据结构来获取。同时用一个方便浏览阅览的一个UI布局来处理。\n- 有几点需要注意向主页面上，主要就是填写一些信息，除了联系方式以外是链接。\n- 关于papers和code以及blog这块，它们本质上都差不多，和about一样都是要考虑一个核心的模块，就是一个卡片的呈现，编辑修改。而blog这块的话，需要考虑和本地文件，它的目录相结合因为它的一些笔记是存放在仓库中，所以需要根据它的分类来管理文件夹创建，或者是如果没有的话就要删除。同时，引用链接要随时更新，要以相对链接来更新。"
+    }
+  },
+  "note_tree": {
+    "note_18": "note_18",
+    "note_19": "note_19",
+    "note_20": "note_20"
+  },
+  "snippets": {},
+  "file_entries": {
+    "file_1": {
+      "path": "D:/document/GitHub_repository/ylu1997.github.io/index.html",
+      "start": "",
+      "end": "",
+      "checked": true
+    },
+    "file_2": {
+      "path": "D:/document/GitHub_repository/ylu1997.github.io/main.js",
+      "start": "",
+      "end": "",
+      "checked": true
+    },
+    "file_3": {
+      "path": "D:/document/GitHub_repository/ylu1997.github.io/style.css",
+      "start": "",
+      "end": "",
+      "checked": true
+    },
+    "file_4": {
+      "path": "D:/document/GitHub_repository/ylu1997.github.io/website_pages/about.html",
+      "start": "",
+      "end": "",
+      "checked": true
+    },
+    "file_5": {
+      "path": "D:/document/GitHub_repository/ylu1997.github.io/website_pages/blog.html",
+      "start": "",
+      "end": "",
+      "checked": true
+    },
+    "file_7": {
+      "path": "D:/document/GitHub_repository/ylu1997.github.io/website_pages/papers.html",
+      "start": "",
+      "end": "",
+      "checked": true
+    },
+    "file_6": {
+      "path": "D:/document/GitHub_repository/ylu1997.github.io/website_pages/code.html",
+      "start": "",
+      "end": "",
+      "checked": true
+    },
+    "file_8": {
+      "path": "D:/document/GitHub_repository/ylu1997.github.io/website_data/blog.json",
+      "start": "",
+      "end": "",
+      "checked": true
+    },
+    "file_9": {
+      "path": "D:/document/GitHub_repository/ylu1997.github.io/website_data/code.json",
+      "start": "",
+      "end": "",
+      "checked": true
+    },
+    "file_10": {
+      "path": "D:/document/GitHub_repository/ylu1997.github.io/website_data/papers.json",
+      "start": "",
+      "end": "",
+      "checked": true
+    },
+    "file_11": {
+      "path": "D:/document/GitHub_repository/ylu1997.github.io/website_data/profile.json",
+      "start": "",
+      "end": "",
+      "checked": true
+    },
+    "file_12": {
+      "path": "D:/project/pythonProject/PersonalWebsite/Editor.py",
+      "start": "",
+      "end": "",
+      "checked": false
+    },
+    "file_13": {
+      "path": "D:/project/pythonProject/PersonalWebsite/dir_tree.py",
+      "start": "",
+      "end": "",
+      "checked": false
+    },
+    "file_14": {
+      "path": "D:/project/pythonProject/PersonalWebsite/utils/__init__.py",
+      "start": "",
+      "end": "",
+      "checked": false
+    },
+    "file_15": {
+      "path": "D:/project/pythonProject/PersonalWebsite/utils/json_io.py",
+      "start": "",
+      "end": "",
+      "checked": false
+    },
+    "file_17": {
+      "path": "D:/project/pythonProject/PersonalWebsite/pages/about_page.py",
+      "start": "",
+      "end": "",
+      "checked": false
+    },
+    "file_18": {
+      "path": "D:/project/pythonProject/PersonalWebsite/pages/tree_page.py",
+      "start": "",
+      "end": "",
+      "checked": false
+    },
+    "file_19": {
+      "path": "D:/project/pythonProject/PersonalWebsite/pages/__init__.py",
+      "start": "",
+      "end": "",
+      "checked": false
+    },
+    "file_20": {
+      "path": "D:/project/pythonProject/PersonalWebsite/pages/cv_builder.py",
+      "start": "",
+      "end": "",
+      "checked": true
+    }
+  },
+  "root_dir": "D:/document/GitHub_repository/ylu1997.github.io",
+  "editor_text": "{{note_18}} ",
+  "ws_states": {
+    "监听": "wss://localhost:8081"
+  },
+  "editor_enabled": true,
+  "chip_disabled": [],
+  "paste_enter": true,
+  "anchor": {
+    "visible": true,
+    "x": -864,
+    "y": 803
+  }
+}

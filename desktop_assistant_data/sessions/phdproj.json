@@ -1,0 +1,126 @@
+{
+  "prompt_checked": {
+    "代码相关回答/简化分块呈现": true,
+    "代码相关回答/严格执行": true,
+    "代码相关回答/代码呈现方式": true,
+    "代码相关回答/极简实现": true,
+    "代码相关回答/标注修改": true,
+    "代码相关回答/代码注释": true,
+    "理解归纳/总体回答要求/严格执行": true,
+    "理解归纳/总体回答要求/直接回答": false,
+    "理解归纳/基于理解回答问题/基于理解回答": false,
+    "理解归纳/基于理解回答问题/仅从文章获取信息": false,
+    "理解归纳/更新理解/markdown返回": false,
+    "理解归纳/更新理解/按点整理": false,
+    "理解归纳/更新理解/意见修改": false,
+    "理解归纳/更新理解/简化分块呈现": true,
+    "辅助设计/设计方案呈现": false,
+    "辅助设计/概念设计": false,
+    "辅助设计/意见与建议": false,
+    "会议报告整理/CNU-UOL会议报告": false,
+    "通俗回答": false,
+    "理解归纳/严格执行": false,
+    "理解归纳/直接回答": false,
+    "理解归纳/按点整理": false,
+    "理解归纳/意见修改": false,
+    "I03D": true,
+    "理解归纳/更新理解/润色处理": false,
+    "md公式符号": false,
+    "转latex": false,
+    "英文呈现": false,
+    "理解归纳/生成理解/严格执行": false,
+    "理解归纳/生成理解/按点整理": false,
+    "理解归纳/生成理解/要点返回": false,
+    "理解归纳/生成理解/修正与润色": false,
+    "理解归纳/生成理解/公式要求": false,
+    "理解归纳/基于理解回答问题/简洁回答": false,
+    "理解归纳/文章理解/严格执行": false,
+    "理解归纳/文章理解/基于文章分析": false,
+    "理解归纳/文章理解/反馈方式": false,
+    "理解归纳/文章理解/公式要求": false,
+    "辅助设计/简练回答": false,
+    "数学工作/结论组合": false,
+    "数学工作/方法组合": false,
+    "数学工作/猜想推进": false,
+    "数学工作/结论呈现": false,
+    "数学工作/跨界搜索": false,
+    "理解归纳/生成理解/理解完善": false,
+    "数学工作/平凡比较": false,
+    "数学工作/结合已知": false,
+    "文档问答/严格执行": false,
+    "文档问答/代码回答": false,
+    "数学工作/结论精炼": false,
+    "辅助设计/md公式": false
+  },
+  "notes": {
+    "note_4": {
+      "title": "监听",
+      "content": "然后再次判断是否完成了所有的claim如果完成了那么检查正确性"
+    },
+    "note_5": {
+      "title": "交互方式",
+      "content": "建立一个四部分的文档结构来组织研究工作。第一部分明确工作目标和技术要求，并说明后续的更新机制，当第四部分的新推论经过验证无误后，应将其内容并入第三部分。第二部分统一汇总所有必要的定义和符号体系。第三部分记录已经验证的成果和已发表的引用结果。第四部分放置待验证的新进展，一旦验证通过就迁移到第三部分。此外，对于已有的证明结果应直接引用相关文献而不重复陈述。所有的回复内容都需要以代码框的形式返回，提供英文LaTeX代码版本。"
+    },
+    "note_6": {
+      "title": "常见指令",
+      "content": "- 创新性验证：如果证明有文献完全一样，则给出参考ref；如果有相似度但不完全一样，则给出ref保留证明；如果完全不一样则保留证明。\n- 层次性证明陈述：证明的陈述方式变得有层次性，逻辑性。开头给出整体思路。细节按照树状图方式，第一层先给思路的宏观步骤，第二层给出该思路的一些中间步骤想法，第三层给出具体的每一步骤的条件和结论。"
+    }
+  },
+  "note_tree": {
+    "note_4": "note_4",
+    "note_5": "note_5",
+    "note_6": "note_6"
+  },
+  "snippets": {},
+  "file_entries": {
+    "file_6": {
+      "path": "D:/document/Notes/Work_Record/PHD/abelian_product_example/abelian_product_example.tex",
+      "start": "",
+      "end": "",
+      "checked": true
+    },
+    "file_4": {
+      "path": "D:/document/Notes/Work_Record/PHD/k_jet_sep_NObody_criterion/k_jet_sep_NObody_criterion3_revised.tex",
+      "start": "",
+      "end": "",
+      "checked": false
+    },
+    "file_5": {
+      "path": "D:/document/Notes/Work_Record/PHD/normal_infinitesimal_flag/normal_infinitesimal_flag.tex",
+      "start": "",
+      "end": "",
+      "checked": false
+    },
+    "file_1": {
+      "path": "D:/document/Notes/Work_Record/PHD/PhDProject.md",
+      "start": "",
+      "end": "",
+      "checked": false
+    },
+    "file_2": {
+      "path": "D:/document/Notes/Work_Record/PHD/PhDProject_kjet_NObodycrit.md",
+      "start": "",
+      "end": "",
+      "checked": false
+    },
+    "file_3": {
+      "path": "D:/document/Notes/Work_Record/PHD/PhDProject_toricdegen.md",
+      "start": "",
+      "end": "",
+      "checked": false
+    }
+  },
+  "root_dir": "D:/document/Notes/Work_Record/PHD",
+  "editor_text": "{{note_4}}\n\n\n",
+  "ws_states": {
+    "监听": "wss://localhost:8081"
+  },
+  "editor_enabled": true,
+  "chip_disabled": [],
+  "paste_enter": true,
+  "anchor": {
+    "visible": true,
+    "x": -907,
+    "y": 873
+  }
+}

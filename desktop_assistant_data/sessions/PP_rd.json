@@ -1,0 +1,142 @@
+{
+  "prompt_checked": {
+    "代码相关回答/简化分块呈现": false,
+    "代码相关回答/严格执行": false,
+    "代码相关回答/代码呈现方式": false,
+    "代码相关回答/极简实现": false,
+    "代码相关回答/标注修改": false,
+    "代码相关回答/代码注释": false,
+    "理解归纳/总体回答要求/严格执行": true,
+    "理解归纳/总体回答要求/直接回答": true,
+    "理解归纳/基于理解回答问题/基于理解回答": false,
+    "理解归纳/基于理解回答问题/仅从文章获取信息": false,
+    "理解归纳/更新理解/markdown返回": true,
+    "理解归纳/更新理解/按点整理": true,
+    "理解归纳/更新理解/意见修改": true,
+    "理解归纳/更新理解/简化分块呈现": true,
+    "辅助设计/设计方案呈现": false,
+    "辅助设计/概念设计": false,
+    "辅助设计/意见与建议": false,
+    "会议报告整理/CNU-UOL会议报告": false,
+    "通俗回答": false,
+    "理解归纳/严格执行": false,
+    "理解归纳/直接回答": false,
+    "理解归纳/按点整理": false,
+    "理解归纳/意见修改": false,
+    "I03D": true,
+    "理解归纳/生成理解/严格执行": true,
+    "理解归纳/生成理解/按点整理": true,
+    "理解归纳/生成理解/要点返回": true,
+    "理解归纳/生成理解/修正与润色": true,
+    "理解归纳/生成理解/公式要求": true,
+    "理解归纳/基于理解回答问题/简洁回答": false,
+    "理解归纳/文章理解/严格执行": false,
+    "理解归纳/文章理解/基于文章分析": false,
+    "理解归纳/文章理解/反馈方式": false,
+    "理解归纳/文章理解/公式要求": false,
+    "md公式符号": false,
+    "转latex": false,
+    "英文呈现": false,
+    "数学工作/结论组合": false,
+    "数学工作/方法组合": false,
+    "数学工作/猜想推进": false,
+    "数学工作/跨界搜索": false,
+    "数学工作/结论呈现": false,
+    "理解归纳/生成理解/理解完善": true,
+    "数学工作/平凡比较": false,
+    "数学工作/结合已知": false,
+    "文档问答/严格执行": false,
+    "文档问答/代码回答": false,
+    "数学工作/结论精炼": false,
+    "辅助设计/md公式": false
+  },
+  "notes": {
+    "note_21": {
+      "title": "监听",
+      "content": "The polls open tomorrow. I'll send a link then. In the mean time, you need to make sure that you're a society member (it's free) just go onto the link, make sure to sign in and join the soc https://www.liverpoolguild.org/groups/society/postgrad/"
+    },
+    "note_22": {
+      "title": "论文待读",
+      "content": "保持映射模型扩张：\n[1] Chen, T., Goodfellow, I., & Shlens, J. Net2Net: Accelerating Learning via Knowledge Transfer. International Conference on Learning Representations (ICLR), 2016.\n\n[2] Wei, T., Wang, C., Rui, Y., & Chen, C. W. Network Morphism. Proceedings of the 33rd International Conference on Machine Learning (ICML), PMLR 48:564–572, 2016.\n\n[3] Wei, T., Wang, C., & Chen, C. W. Modularized Morphing of Neural Networks. arXiv:1701.03281, 2017.\n\n[4] Cai, H., Chen, T., Zhang, W., Yu, Y., & Wang, J. Efficient Architecture Search by Network Transformation. AAAI Conference on Artificial Intelligence (AAAI), 2018, pp. 2787–2794.\n\n[5] Cai, H., Yang, J., Zhang, W., Han, S., & Yu, Y. Path-Level Network Transformation for Efficient Architecture Search. Proceedings of the 35th International Conference on Machine Learning (ICML), PMLR 80:678–687, 2018.\n\n[6] Wen, W., Yan, F., Chen, Y., & Li, H. AutoGrow: Automatic Layer Growing in Deep Convolutional Networks. Proceedings of the 26th ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD), 2020, pp. 833–841.\n\n[7] Li, C., Zhuang, B., Wang, G., Liang, X., Chang, X., & Yang, Y. Automated Progressive Learning for Efficient Training of Vision Transformers. IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2022, pp. 12476–12486.\n\n[8] Painter, M. Towards a More Complete Theory of Function Preserving Transforms. CoRR abs/2410.11038, 2024.\n区域自适应：\n[1] Hu Z, Jagtap A D, Karniadakis G E, Kawaguchi K. Augmented Physics-Informed Neural Networks (APINNs): A gating network-based soft domain decomposition methodology[J]. Engineering Applications of Artificial Intelligence, 2023, 126: 107183.\n\n[2] Wang Y, Peng Y, Li Y. Exploring prototype-guided strategy for domain decomposition in physics-informed neural network[J]. Nonlinear Dynamics, 2025, 113(11): 12487–12514.\n\n[3] Botvinick-Greenhouse J, Ali W H, Benosman M, Mowlavi S. AB-PINNs: Adaptive-Basis Physics-Informed Neural Networks for Residual-Driven Domain Decomposition[EB/OL]. arXiv:2510.08924, 2025.\n\n[4] Bischof R, Kraus M A. Mixture-of-Experts-Ensemble Meta-Learning for Physics-Informed Neural Networks[C]//33. Forum Bauinformatik. 2022.\n\n[5] Rodriguez A, Chattopadhyay A, Kumar P, Rodriguez L F, Kumar V. Partition of Unity Physics-Informed Neural Networks (POU-PINNs): An Unsupervised Framework for Physics-Informed Domain Decomposition and Mixtures of Experts[EB/OL]. arXiv:2412.06842, 2024.\n\n[6] Jagtap A D, Karniadakis G E. Extended Physics-Informed Neural Networks (XPINNs): A Generalized Space-Time Domain Decomposition Based Deep Learning Framework for Nonlinear Partial Differential Equations[J]. Communications in Computational Physics, 2020, 28(5): 2002–2041.\n\n[7] Jagtap A D, Kharazmi E, Karniadakis G E. Conservative Physics-Informed Neural Networks on Discrete Domains for Conservation Laws: Applications to Forward and Inverse Problems[J]. Computer Methods in Applied Mechanics and Engineering, 2020, 365: 113028.\n\n[8] Moseley B, Markham A, Nissen-Meyer T. Finite Basis Physics-Informed Neural Networks (FBPINNs): A scalable domain decomposition approach for solving differential equations[J]. Advances in Computational Mathematics, 2023, 49(4): 62.\n\n[9] Mao Z, Meng X. Physics-informed neural networks with residual/gradient-based adaptive sampling methods for solving partial differential equations with sharp solutions[J]. Applied Mathematics and Mechanics (English Edition), 2023, 44: 1069–1084.\n\n[10] Si C, Yan M. Initialization-enhanced Physics-Informed Neural Network with Domain Decomposition (IDPINN)[J]. Journal of Computational Physics, 2025, 530: 113914.\n\n[11] Guo J, Yao Y, Wang H, Gu T. Pre-training strategy for solving evolution equations based on physics-informed neural networks[J]. Journal of Computational Physics, 2023, 489: 112258.\n\n[12] Wu H, Luo H, Ma Y, Wang J, Long M. RoPINN: Region Optimized Physics-Informed Neural Networks[C]//Advances in Neural Information Processing Systems. 2024.\n\n[13] Hu Z, Jagtap A D, Karniadakis G E, Kawaguchi K. When Do Extended Physics-Informed Neural Networks (XPINNs) Improve Generalization?[J]. SIAM Journal on Scientific Computing, 2022, 44(5): A3158–A3182."
+    },
+    "note_23": {
+      "title": "神经算子理论待读",
+      "content": "【一、综述 / 教程型】\n\n1. A Mathematical Guide to Operator Learning\n   - Boullé, Townsend\n   - 偏数学与数值分析视角的教程型综述\n\n2. Operator Learning: A Statistical Perspective\n   - Subedi, Tewari\n   - 从统计学习角度综述 operator learning\n\n3. Architectures, variants, and performance of neural operators: A comparative review\n   - 偏架构与方法比较的综述\n\n4. A Practical Introduction to Neural Operators in Scientific Computing\n   - 偏实践与入门介绍\n\n\n【二、基础经典 / 根基论文】\n\n5. Universal approximation to nonlinear operators by neural networks with arbitrary activation functions and its applications to dynamical systems\n   - Chen & Chen, 1995\n   - 早期“神经网络逼近非线性算子”的经典论文\n\n6. Learning nonlinear operators via DeepONet based on the universal approximation theorem of operators\n   - DeepONet 代表作\n   - 现代 operator learning 重要起点之一\n\n7. Neural Operator: Learning Maps Between Function Spaces\n   - Kovachki et al.\n   - Neural Operator / FNO 方向代表论文\n\n\n【三、逼近理论 / 统计学习理论 / 样本复杂度】\n\n8. Data Complexity Estimates for Operator Learning\n   - 关注样本复杂度、lower bounds、data complexity curse\n\n9. Deep Operator Learning Lessens the Curse of Dimensionality for PDEs\n   - 讨论 operator learning 如何缓解 PDE 中的维数灾难\n\n10. Approximation rates of DeepONets for learning operators arising from advection–diffusion equations\n    - 研究 DeepONet 的逼近速率\n\n11. Quantitative Approximation for Neural Operators in PDEs\n    - 研究 neural operators 对 PDE 解算子的定量逼近理论\n\n12. A short tour of operator learning theory: Convergence rates, statistical limits, and open questions\n    - 偏理论综述\n    - 核心关注：收敛率、统计极限、开放问题\n\n\n【四、离散化 / 连续-离散一致性 / 分辨率泛化】\n\n13. Representation Equivalent Neural Operators: a Framework for Alias-free Operator Learning\n    - 也常和 “Are Neural Operators Really Neural Operators?” 相关讨论放在一起看\n    - 关注 representation equivalence 与 aliasing 问题\n\n14. Discretization-invariance? On the Discretization Mismatch Errors in Neural Operators\n    - 讨论 neural operators 的 discretization mismatch errors\n\n15. Can neural operators always be continuously discretized?\n    - 更偏抽象理论\n    - 讨论 neural operators 连续离散化的限制与 no-go 现象\n\n\n【五、推荐阅读顺序】\n\nA. 想先看综述：\n   1) A Mathematical Guide to Operator Learning\n   2) Operator Learning: A Statistical Perspective\n   3) A short tour of operator learning theory\n\nB. 想先看理论主线：\n   1) Chen & Chen (1995)\n   2) DeepONet\n   3) Neural Operator\n   4) Data Complexity Estimates for Operator Learning\n   5) Deep Operator Learning Lessens the Curse of Dimensionality for PDEs\n   6) Quantitative Approximation for Neural Operators in PDEs\n   7) Discretization-invariance?\n   8) Representation Equivalent Neural Operators"
+    }
+  },
+  "note_tree": {
+    "note_21": "note_21",
+    "note_22": "note_22",
+    "note_23": "note_23"
+  },
+  "snippets": {},
+  "file_entries": {
+    "file_5": {
+      "path": "D:/document/Notes/Reading_Digest/AI/GINN_Reading_Notes.md",
+      "start": "",
+      "end": "",
+      "checked": false
+    },
+    "file_6": {
+      "path": "D:/document/Notes/Reading_Digest/AI/Koopman_OpLearning_DL.md",
+      "start": "",
+      "end": "",
+      "checked": false
+    },
+    "file_1": {
+      "path": "D:/document/Notes/Reading_Digest/AI/LeWorldModel.md",
+      "start": "",
+      "end": "",
+      "checked": false
+    },
+    "file_7": {
+      "path": "D:/document/Notes/Reading_Digest/AI/Net2Net_Reading_Notes.md",
+      "start": "",
+      "end": "",
+      "checked": false
+    },
+    "file_8": {
+      "path": "D:/document/Notes/Reading_Digest/AI/Network_Morphism_Reading_Notes.md",
+      "start": "",
+      "end": "",
+      "checked": false
+    },
+    "file_4": {
+      "path": "D:/document/Notes/Reading_Digest/AI\\XINC_Paper_Reading_Notes.md",
+      "start": "",
+      "end": "",
+      "checked": false
+    },
+    "file_2": {
+      "path": "D:/document/Notes/Reading_Digest/Math/MovingSeshadriAndFujitaTypeConj.md",
+      "start": "",
+      "end": "",
+      "checked": false
+    },
+    "file_3": {
+      "path": "D:/document/Notes/Reading_Digest/Math/SeshadriConstantsAndOkounkovBodiesRevisited.md",
+      "start": "",
+      "end": "",
+      "checked": false
+    },
+    "file_9": {
+      "path": "D:/document/Notes/Reading_Digest/AI/Math_to_Operator_learning.md",
+      "start": "",
+      "end": "",
+      "checked": true
+    }
+  },
+  "root_dir": "D:/document/Notes/Reading_Digest",
+  "editor_text": "{{note_21}}\n\n",
+  "ws_states": {
+    "监听": "wss://localhost:8081"
+  },
+  "editor_enabled": true,
+  "chip_disabled": [],
+  "paste_enter": true,
+  "anchor": {
+    "visible": true,
+    "x": -533,
+    "y": 824
+  }
+}

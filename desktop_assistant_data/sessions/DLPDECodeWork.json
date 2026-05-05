@@ -1,0 +1,198 @@
+{
+  "prompt_checked": {
+    "代码相关回答/严格执行": true,
+    "代码相关回答/代码呈现方式": true,
+    "代码相关回答/极简实现": true,
+    "代码相关回答/标注修改": true,
+    "代码相关回答/代码注释": true,
+    "理解归纳/总体回答要求/严格执行": false,
+    "理解归纳/总体回答要求/直接回答": false,
+    "理解归纳/基于理解回答问题/基于理解回答": false,
+    "理解归纳/基于理解回答问题/仅从文章获取信息": false,
+    "理解归纳/更新理解/markdown返回": false,
+    "理解归纳/更新理解/按点整理": false,
+    "理解归纳/更新理解/意见修改": false,
+    "理解归纳/更新理解/简化分块呈现": false,
+    "辅助设计/设计方案呈现": false,
+    "辅助设计/概念设计": false,
+    "辅助设计/意见与建议": false,
+    "会议报告整理/CNU-UOL会议报告": false,
+    "通俗回答": false,
+    "理解归纳/严格执行": false,
+    "理解归纳/直接回答": false,
+    "理解归纳/按点整理": false,
+    "理解归纳/意见修改": false,
+    "I03D": false,
+    "理解归纳/更新理解/润色处理": false,
+    "md公式符号": false,
+    "转latex": false,
+    "英文呈现": false,
+    "理解归纳/生成理解/严格执行": false,
+    "理解归纳/生成理解/按点整理": false,
+    "理解归纳/生成理解/要点返回": false,
+    "理解归纳/生成理解/修正与润色": false,
+    "理解归纳/生成理解/公式要求": false,
+    "理解归纳/基于理解回答问题/简洁回答": false,
+    "理解归纳/文章理解/严格执行": false,
+    "理解归纳/文章理解/基于文章分析": false,
+    "理解归纳/文章理解/反馈方式": false,
+    "理解归纳/文章理解/公式要求": false,
+    "辅助设计/简练回答": true,
+    "辅助设计/修改呈现": true,
+    "代码相关回答/简化分块呈现": true,
+    "理解归纳/生成理解/理解完善": false,
+    "数学工作/结论组合": false,
+    "数学工作/方法组合": false,
+    "数学工作/猜想推进": false,
+    "数学工作/跨界搜索": false,
+    "数学工作/结论呈现": false,
+    "数学工作/平凡比较": false,
+    "数学工作/结合已知": false,
+    "文档问答/严格执行": false,
+    "文档问答/代码回答": false,
+    "数学工作/结论精炼": false,
+    "辅助设计/md公式": false
+  },
+  "notes": {
+    "note_21": {
+      "title": "监听",
+      "content": "我希望在移动的过程中也能看到它，也随之移动。"
+    },
+    "note_22": {
+      "title": "代码风格规范",
+      "content": "- 配置参数\n  - 设备信息\n  - PDE信息dict\n  - 模型结构信息\n  - 学习率\n  - epoch\n  - 取样点数：区域内/边界/初值\n  - 坐标粒度\n  - 是否保存数据\n  - 保存地址\n  - 记录id\n- 实验记录保存"
+    },
+    "note_23": {
+      "title": "实验注意",
+      "content": "- 这两种要有区分\n - 数据生成\n - 训练集采样\n - 测试集采样\n- 算法的对比，需要考察时间，收敛效率 \n- 考虑设置继续训练的操作"
+    },
+    "note_24": {
+      "title": "实验配置",
+      "content": "- 配置模块 (Config)\n  - 单一Config类实现\n    - 树状结构管理所有配置\n    - 统一的配置访问接口\n    - 支持嵌套读写\n    - 配置验证功能\n    - dataclass\n  - model子配置\n    - 模型类引用\n    - 网络架构参数\n  - train子配置\n    - 优化器类引用\n    - 优化器参数\n    - 学习率调度器类引用\n    - 学习率调度器参数\n    - 训练轮数\n  - benchmark子配置\n    - Benchmark类引用\n    - Benchmark初始化参数\n    - 问题类型标识\n    - 采样配置\n      - Domain采样点数量\n      - 边界采样点数量\n      - 初始条件采样点数量\n      - 采样策略参数\n    - 测试配置\n      - 测试点数量\n      - 测试点分布策略参数\n    - loss权重配置\n      - Domain区域权重\n      - 边界区域权重\n      - 初始条件区域权重\n      - loss计算方式\n  - experiment子配置\n    - 实验类型相关配置\n    - 评估指标\n    - 保存路径\n    - 保存控制配置\n      - 数据保存开关\n      - 日志保存开关\n      - 可视化结果保存开关\n\n- 模型模块 (Model)\n  - 各类PINN网络实现\n  - 前向传播\n\n- Benchmark模块\n  - Benchmark基类\n    - 初始化接收问题参数和采样配置\n    - 求解域定义\n    - sample_train方法\n      - 生成训练数据\n      - 返回按区域划分的数据字典\n    - sample_test方法\n      - 生成测试数据\n    - get_exact_solution方法\n      - 返回精确解用于评估\n    - compute_loss方法\n      - 接收模型输出和区域数据\n      - 计算各区域残差\n      - 按权重组合总loss\n      - 返回总loss和loss分项字典\n  - 具体Benchmark实现\n    - HeatEquationBenchmark\n    - WaveEquationBenchmark\n    - NavierStokesBenchmark\n    - 各自实现数据生成、精确解、PDE残差和loss计算\n\n- Pipeline模块\n  - 接收单个或多个Config实例\n  - 根据Config实例化所有组件\n    - Model\n    - Benchmark\n    - Optimizer\n  - 训练循环\n    - 调用Benchmark.sample_train获取数据\n    - 前向传播\n    - 调用Benchmark.compute_loss\n    - 反向传播\n  - 日志记录\n  - 模型评估\n    - 调用Benchmark.sample_test和get_exact_solution\n    - 计算评估指标\n  - 结果对比和可视化\n  - 多Config实验的批量执行和对比\n"
+    },
+    "note_25": {
+      "title": "待读文章",
+      "content": "训练不佳的原因：\n- Wang et al., Understanding and mitigating gradient pathologies in PINNs (2020/2021)\n- Wang et al., When and why PINNs fail to train: A neural tangent kernel perspective (2020/2022)\n- Krishnapriyan et al., Characterizing possible failure modes in PINNs (NeurIPS 2021)\n- Wang et al., Respecting causality is all you need for training PINNs (2022)\n- Daw et al., Mitigating Propagation Failures in PINNs using R3 Sampling (ICML 2023)\n- Rathore et al., Challenges in Training PINNs: A Loss Landscape Perspective (ICML 2024)\n- Hao et al., Stability in Training PINNs for Stiff PDEs: Why Initial Conditions Matter (2024/2025)\n- Xu et al., FP64 is All You Need (NeurIPS 2025)\n模型架构：\n- Network in Network (NiN)\n- Neural Module Networks (NMN)"
+    },
+    "note_26": {
+      "title": "用于PINN高阶优化器",
+      "content": ""
+    }
+  },
+  "note_tree": {
+    "note_21": "note_21",
+    "PINN": {
+      "children": {
+        "note_22": "note_22",
+        "note_24": "note_24",
+        "note_23": "note_23",
+        "note_25": "note_25"
+      }
+    },
+    "高曲率optimizer": {
+      "children": {
+        "note_26": "note_26"
+      }
+    }
+  },
+  "snippets": {},
+  "file_entries": {
+    "file_2": {
+      "path": "D:/project/pythonProject/DlPDE/IDEA_Trial/diffeo_mlp.py",
+      "start": "",
+      "end": "",
+      "checked": false
+    },
+    "file_8": {
+      "path": "D:/project/pythonProject/DlPDE/INR/ginr.py",
+      "start": "",
+      "end": "",
+      "checked": false
+    },
+    "file_3": {
+      "path": "D:/project/pythonProject/DlPDE/PINN/analyze_segments.py",
+      "start": "",
+      "end": "",
+      "checked": false
+    },
+    "file_9": {
+      "path": "D:/project/pythonProject/DlPDE/PINN/compare_diag.py",
+      "start": "",
+      "end": "",
+      "checked": false
+    },
+    "file_7": {
+      "path": "D:/project/pythonProject/DlPDE/PINN/model_architecture_experiment.py",
+      "start": "",
+      "end": "",
+      "checked": false
+    },
+    "file_1": {
+      "path": "D:/project/pythonProject/DlPDE/PINN/pinn_base.py",
+      "start": "",
+      "end": "",
+      "checked": true
+    },
+    "file_6": {
+      "path": "D:/project/pythonProject/DlPDE/PINN/pinn_live_view.py",
+      "start": "",
+      "end": "",
+      "checked": false
+    },
+    "file_11": {
+      "path": "D:/project/pythonProject/DlPDE/PINN/pinn_lora_grad.py",
+      "start": "",
+      "end": "",
+      "checked": false
+    },
+    "file_10": {
+      "path": "D:/project/pythonProject/DlPDE/PINN/pinn_moe.py",
+      "start": "",
+      "end": "",
+      "checked": false
+    },
+    "file_4": {
+      "path": "D:/project/pythonProject/DlPDE/PINN/pinn_test.py",
+      "start": "",
+      "end": "",
+      "checked": false
+    },
+    "file_5": {
+      "path": "D:/project/pythonProject/DlPDE/PINN/rho_optimizer.py",
+      "start": "",
+      "end": "",
+      "checked": false
+    },
+    "file_12": {
+      "path": "D:/project/pythonProject/DlPDE/PINN/high_order_optimizer.py",
+      "start": "",
+      "end": "",
+      "checked": true
+    },
+    "file_13": {
+      "path": "D:/project/pythonProject/DlPDE/main_test_datagen.py",
+      "start": "",
+      "end": "",
+      "checked": true
+    },
+    "file_14": {
+      "path": "D:/project/pythonProject/DlPDE/data_bench_gen.py",
+      "start": "",
+      "end": "",
+      "checked": true
+    }
+  },
+  "root_dir": "D:/project/pythonProject/DlPDE",
+  "editor_text": "{{note_21}}",
+  "ws_states": {
+    "监听": "wss://localhost:8081"
+  },
+  "editor_enabled": true,
+  "chip_disabled": [],
+  "paste_enter": true,
+  "anchor": {
+    "visible": true,
+    "x": -812,
+    "y": 852
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "prompt_checked": {
+    "代码相关回答/简化分块呈现": true,
+    "代码相关回答/严格执行": true,
+    "代码相关回答/代码呈现方式": true,
+    "代码相关回答/极简实现": true,
+    "理解归纳/严格执行": false,
+    "理解归纳/直接回答": false,
+    "辅助设计/概念设计": false,
+    "辅助设计/设计方案呈现": false,
+    "辅助设计/意见与建议": false,
+    "通俗回答": false
+  },
+  "note_tree": {
+    "note_1": "note_1",
+    "AI": {
+      "__type__": "folder",
+      "children": {
+        "VAR": {
+          "__type__": "folder",
+          "children": {
+            "note_5": "note_5",
+            "note_2": "note_2"
+          }
+        }
+      }
+    },
+    "note_3": "note_3",
+    "note_4": "note_4"
+  },
+  "snippets": {},
+  "file_entries": {
+    "file_1": {
+      "path": "D:/project/pythonProject/LocalHost/win_assstant.py",
+      "start": "",
+      "end": "",
+      "checked": true
+    }
+  },
+  "editor_text": "123456"
+}
